@@ -40,4 +40,4 @@ export const router = createBrowserRouter([
       { path: "/signup", element: <AuthPage mode="signup" /> },
     ],
   },
-])
+], { basename: import.meta.env.BASE_URL })

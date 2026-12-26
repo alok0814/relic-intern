@@ -71,8 +71,8 @@ export function Component() {
 
         <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-[1.1fr_1fr] lg:px-10 lg:py-36">
           <div className="mx-auto grid w-full max-w-xl grid-cols-2 items-start gap-4 sm:gap-8">
-            <Phone src="/lp/result.webp" alt="1球ごとの結果画面。テンポと推定スイング速度が大きく表示されている" />
-            <Phone src="/lp/compare.webp" alt="比較画面。2つのスイングの差が文章と数字で表示されている" className="mt-12 sm:mt-20" />
+            <Phone src={`${import.meta.env.BASE_URL}lp/result.webp`} alt="1球ごとの結果画面。テンポと推定スイング速度が大きく表示されている" />
+            <Phone src={`${import.meta.env.BASE_URL}lp/compare.webp`} alt="比較画面。2つのスイングの差が文章と数字で表示されている" className="mt-12 sm:mt-20" />
           </div>
           <div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl">比べる相手は、前の自分</h2>

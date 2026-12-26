@@ -16,6 +16,13 @@ npm run dev
 | `npm test` | ロジックのテスト |
 | `npm run build` | 型チェックと本番ビルド |
 
+## 公開する
+
+`main` に入ると、GitHub Actions（`.github/workflows/deploy.yml`）がテストとビルドをしてGitHub Pagesに公開します。最初の1回だけ、リポジトリの Settings → Pages → Source を「GitHub Actions」にしてください。
+
+- 紹介ページ：https://alok0814.github.io/relic-intern/lp/
+- アプリのデモ：https://alok0814.github.io/relic-intern/
+
 ## 技術スタック
 
 | 技術 | 採用理由 |
