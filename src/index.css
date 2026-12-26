@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource/biz-udpgothic/400.css";
+@import "@fontsource/biz-udpgothic/700.css";
+@import "@fontsource/barlow-semi-condensed/latin-500.css";
+@import "@fontsource/barlow-semi-condensed/latin-700.css";
+
+:root {
+  --radius: 0.625rem;
+  --background: #f7f8f3; /* オフホワイト */
+  --foreground: #18211c; /* 墨 */
+  --card: #ffffff;
+  --turf: #14613a; /* 芝の緑 */
+  --turf-soft: #e3ede0;
+  --ball: #ffd21f; /* 練習ボールの黄色。計測に関わる操作とインパクトだけに使う */
+  --muted-ink: #505b54;
+  --line: #d3d9cb;
+}
+
+@theme inline {
+  --font-sans: "BIZ UDPGothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-num: "Barlow Semi Condensed", "BIZ UDPGothic", sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--turf);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--turf-soft);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: #e9ece3;
+  --color-muted-foreground: var(--muted-ink);
+  --color-accent: var(--turf-soft);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: #b3261e;
+  --color-border: var(--line);
+  --color-input: #8b958d;
+  --color-ring: var(--turf);
+  --color-turf: var(--turf);
+  --color-turf-soft: var(--turf-soft);
+  --color-ball: var(--ball);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    line-height: 1.7;
+    font-feature-settings: "palt";
+  }
+  h1,
+  h2,
+  h3 {
+    @apply leading-snug font-bold;
+    text-wrap: balance;
+    word-break: auto-phrase;
+  }
+  p {
+    word-break: auto-phrase;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  label:has(input[type="radio"]) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--turf);
+    outline-offset: 2px;
+  }
+}
+
+@utility num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
