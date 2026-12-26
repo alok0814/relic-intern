@@ -4,10 +4,10 @@ import { Badge } from "@/components/ui/badge"
 import { FACILITY_PRICE, KIT_PRICE, PLAN_LABEL, PRICES, yearlySaving, yen, type Billing, type PaidPlan } from "@/lib/plans"
 import { cn } from "@/lib/utils"
 
-const Amount = ({ children, prefix, small }: { children: string; prefix?: string; small?: boolean }) => (
-  <p className="whitespace-nowrap">
+const Amount = ({ children, prefix, small }: { children: React.ReactNode; prefix?: string; small?: boolean }) => (
+  <p className={small ? "text-balance" : "whitespace-nowrap"}>
     {prefix}
-    <span className={cn("num", prefix ? "mx-1" : "mr-1", small ? "text-3xl xl:text-4xl" : "text-4xl sm:text-5xl")}>{children}</span>
+    <span className={cn("num", prefix ? "mx-1" : "mr-1", small ? "text-3xl [word-break:keep-all] xl:text-4xl" : "text-4xl sm:text-5xl")}>{children}</span>
     円
   </p>
 )
@@ -73,7 +73,7 @@ export function PriceList() {
         <Row soon name={PLAN_LABEL.pro_plus} note="プロのリズムとも比べたい人に" price={paid("pro_plus")} items={["プロとのリズム比較", "誰に似ているかのリズム診断", "限定パック"]} />
         <Row
           soon name="練習場・スクール向け" note="インドア施設やレッスンに"
-          price={<Amount prefix="月" small>{`${yen(FACILITY_PRICE.from)}〜${yen(FACILITY_PRICE.to)}`}</Amount>}
+          price={<Amount prefix="月" small>{yen(FACILITY_PRICE.from)}〜<wbr />{yen(FACILITY_PRICE.to)}</Amount>}
           items={["生徒の変化を数字で見せる", "レッスンとの連携"]}
         />
       </ul>
