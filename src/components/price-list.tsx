@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 const Amount = ({ children, prefix, small }: { children: string; prefix?: string; small?: boolean }) => (
   <p className="whitespace-nowrap">
     {prefix}
-    <span className={cn("num text-4xl", prefix ? "mx-1" : "mr-1", !small && "sm:text-5xl")}>{children}</span>
+    <span className={cn("num", prefix ? "mx-1" : "mr-1", small ? "text-3xl xl:text-4xl" : "text-4xl sm:text-5xl")}>{children}</span>
     円
   </p>
 )
