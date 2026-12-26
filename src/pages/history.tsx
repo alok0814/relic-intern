@@ -2,7 +2,7 @@ import { ChevronRight } from "lucide-react"
 import { useMemo, useState } from "react"
 import { Link } from "react-router"
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
-import { Loading, LoadError, MetricHelp, PageHeader, Panel, PremiumBadge } from "@/components/common"
+import { Loading, LoadError, MetricHelp, PageHeader, Panel, PlanBadge } from "@/components/common"
 import { EmptyState } from "@/components/swing-arc"
 import { Legend } from "@/components/swing-chart"
 import { Button } from "@/components/ui/button"
@@ -156,7 +156,7 @@ function Trend({ sessions, clubs }: { sessions: SessionWithSwings[]; clubs: Club
         <h2 id="trend" className="text-lg">
           推移
         </h2>
-        <PremiumBadge />
+        <PlanBadge />
       </div>
       <Select value={metric} onValueChange={(v) => setMetric(v as TrendMetric)}>
         <SelectTrigger className="w-full sm:w-64" aria-label="グラフにする項目">

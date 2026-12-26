@@ -1,7 +1,7 @@
 import { CircleCheck, Pencil, Plus, Trash2 } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
-import { ChoiceGroup, Loading, LoadError, PageHeader, Panel, PremiumBadge } from "@/components/common"
+import { ChoiceGroup, Loading, LoadError, PageHeader, Panel, PlanBadge } from "@/components/common"
 import { EmptyState, ProgressArc } from "@/components/swing-arc"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -49,7 +49,7 @@ export function GoalsPage() {
 
   return (
     <>
-      <PageHeader title="目標" badge={<PremiumBadge />}>
+      <PageHeader title="目標" badge={<PlanBadge />}>
         <Button onClick={() => setDraft(newDraft())}>
           <Plus aria-hidden />
           目標を作る

@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useAsync } from "@/hooks/use-async"
+import { PLAN_LABEL } from "@/lib/plans"
 import { CLUB_TYPE_LABEL } from "@/lib/format"
 import { deleteAllRecords, deleteClub, getProfile, getSettings, listClubs, restoreDemoData, saveClub, updateProfile, updateSettings } from "@/services"
 import type { Club, ClubType, Profile } from "@/types/models"
@@ -48,7 +49,7 @@ export function SettingsPage() {
             <h2 className="mb-1 text-lg">プランとアカウント</h2>
             <ul className="divide-y">
               {[
-                ["/plans", profile.plan === "premium" ? "プレミアムプラン" : "無料プラン"],
+                ["/plans", `プラン（今は${PLAN_LABEL[profile.plan]}）`],
                 ["/login", "ログイン"],
                 ["/welcome", "はじめの説明をもう一度見る"],
                 ["/lp", "ClubSenseの紹介ページ"],

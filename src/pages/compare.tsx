@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo } from "react"
 import { Link, useSearchParams } from "react-router"
-import { Delta, Loading, LoadError, MetricValue, PageHeader, Panel, PremiumBadge } from "@/components/common"
+import { Delta, Loading, LoadError, MetricValue, PageHeader, Panel, PlanBadge } from "@/components/common"
 import { PlaybackControls } from "@/components/playback-controls"
 import { EmptyState } from "@/components/swing-arc"
 import { Legend, SwingChart } from "@/components/swing-chart"
@@ -59,7 +59,7 @@ export function Component() {
 
   return (
     <>
-      <PageHeader title="比較" badge={<PremiumBadge />} />
+      <PageHeader title="比較" badge={<PlanBadge />} />
       {!pair ? (
         <EmptyState title="比べるには2球以上の記録が必要です" action={<Button asChild variant="ball"><Link to="/measure">計測をはじめる</Link></Button>}>
           2球以上振ると、テンポや速さの違いを並べて見られます。

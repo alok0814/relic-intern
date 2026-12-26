@@ -3,16 +3,25 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router"
 import { Stage } from "@/components/lp/stage"
 import { TempoLab } from "@/components/lp/tempo-lab"
+import { PriceList } from "@/components/price-list"
 import { Logo } from "@/components/swing-arc"
 import { Button } from "@/components/ui/button"
+import { KIT_PRICE, PRICES, yen } from "@/lib/plans"
 import { cn } from "@/lib/utils"
 
 const FAQ = [
   ["今すぐAirPodsで測れますか？", "まだ測れません。今は、見本のデータで画面を試せるデモだけを公開しています。AirPodsとつなぐ機能は、これからiPhoneアプリとして作ります。"],
   ["何が必要になりますか？", "AirPods Pro、iPhone、グリップの端に付けるホルダーです。今はiPhone向けに作っています。"],
-  ["ホルダーはどうやって手に入れますか？", "3Dプリント用データの販売と、完成品の販売を考えています。販売の時期は決まっていません。"],
-  ["料金はかかりますか？", "基本の計測は無料にする予定です。履歴の比較、AI診断、目標の管理は、有料プランでの提供を考えています。デモでは、どれも無料で試せます。"],
+  ["ホルダーはどうやって手に入れますか？", `完成品のホルダーに、Pro 3か月分と診断1回分を付けたキットを、${yen(KIT_PRICE)}円で販売する予定です。販売の時期は決まっていません。`],
+  ["料金はかかりますか？", `計測とその日の結果は無料にする予定です。履歴の比較、AI診断、目標の管理は、月${yen(PRICES.pro.month)}円のProで使えるようにします。デモでは、どれも無料で試せます。`],
   ["振っている途中で外れませんか？", "ホルダーの強度は、これから実際のクラブで確かめます。使うときは毎回、しっかり固定されているか、周りに人がいないかを確認してください。"],
+]
+
+const ROADMAP = [
+  ["今", "デモを公開し、使ってみたい人の声を集める"],
+  ["次", "実機での計測を安定させ、完成品のホルダーを試してもらう"],
+  ["その次", "Proを始め、履歴の比較とAI診断を使えるようにする"],
+  ["将来", "プロとのリズム比較、練習場やレッスンとの連携"],
 ]
 
 function Header() {
@@ -58,7 +67,7 @@ export function Component() {
             うまくなっているのか、自分では分からない。
           </h2>
           <div className="mt-8 grid max-w-4xl gap-6 text-lg sm:grid-cols-2">
-            <p>専用の計測器は、始めたばかりの人には高い買い物です。動画なら撮れますが、毎回の準備に手間がかかり、前との差を数字で比べられません。</p>
+            <p>弾道測定器は数万円から数百万円と、始めたばかりの人には重い買い物です。動画なら撮れますが、毎回の準備に手間がかかり、前との差を数字で比べられません。</p>
             <p>ClubSenseは、もう持っているAirPods Proを使います。買い足すのは小さなホルダーだけ。1球ごとの違いを、数字で残せるようにします。</p>
           </div>
         </section>
@@ -101,6 +110,7 @@ export function Component() {
                   <li>耳から外したAirPodsでも、データが届くか</li>
                   <li>1秒に何回、動きを読み取れるか</li>
                   <li>速いスイングを、どこまで正しく測れるか</li>
+                  <li>ホルダーが、実際のクラブで外れずに使えるか</li>
                 </ul>
               </div>
               <div>
@@ -110,6 +120,29 @@ export function Component() {
                 </p>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="price" className="mx-auto max-w-7xl px-5 py-24 lg:px-10 lg:py-36">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl">測るのは無料。比べるならPro</h2>
+          <p className="mt-5 mb-8 max-w-2xl text-lg">料金は予定で、変わることがあります。今はどれも販売していません。</p>
+          <PriceList />
+        </section>
+
+        <section className="border-y bg-card">
+          <div className="mx-auto max-w-7xl px-5 py-20 lg:px-10 lg:py-28">
+            <h2 className="max-w-3xl text-3xl leading-snug sm:text-4xl sm:leading-snug lg:text-5xl lg:leading-snug">比べる相手は、いつかプロにも</h2>
+            <p className="mt-5 max-w-2xl text-lg">
+              将来は、テンポと回る速さの変化をプロのリズムと比べ、「誰に似ているか」を返します。体のフォームではなく、リズムの診断です。
+            </p>
+            <ol className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+              {ROADMAP.map(([when, what]) => (
+                <li key={when} className="border-t-4 border-turf pt-4">
+                  <h3 className="text-lg text-turf">{when}</h3>
+                  <p className="mt-1">{what}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
