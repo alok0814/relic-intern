@@ -16,6 +16,13 @@ npm run dev
 | `npm test` | ロジックのテスト |
 | `npm run build` | 型チェックと本番ビルド |
 
+## 公開する
+
+`main` に入ると、GitHub Actions（`.github/workflows/deploy.yml`）がテストとビルドをしてGitHub Pagesに公開します。最初の1回だけ、リポジトリの Settings → Pages → Source を「GitHub Actions」にしてください。
+
+- 紹介ページ：https://alok0814.github.io/relic-intern/lp/
+- アプリのデモ：https://alok0814.github.io/relic-intern/
+
 ## 技術スタック
 
 | 技術 | 採用理由 |
@@ -31,6 +38,7 @@ npm run dev
 
 ```text
 /welcome            はじめの説明（3ステップ。初回だけ自動で表示）
+/lp                 紹介ページ（LP）
 /login  /signup     ログイン、新規登録（見た目だけ）
 /                   ホーム
 ├─ /measure         計測（クラブ選択、接続、構え、計測、結果）
@@ -51,7 +59,7 @@ src/
 ├─ sensors/     MotionSource インターフェースとモック実装
 ├─ services/    データ操作の窓口。画面はここだけを呼ぶ
 ├─ hooks/       計測の流れ、再生位置、非同期の読み込み
-├─ components/  共通部品（ui/ は shadcn/ui）
+├─ components/  共通部品（ui/ は shadcn/ui、lp/ は紹介ページの3D）
 ├─ pages/       画面
 └─ router.tsx
 ```
