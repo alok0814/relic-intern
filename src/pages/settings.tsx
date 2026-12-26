@@ -51,6 +51,7 @@ export function SettingsPage() {
                 ["/plans", profile.plan === "premium" ? "プレミアムプラン" : "無料プラン"],
                 ["/login", "ログイン"],
                 ["/welcome", "はじめの説明をもう一度見る"],
+                ["/lp", "ClubSenseの紹介ページ"],
               ].map(([to, label]) => (
                 <li key={to}>
                   <Link to={to} className="flex min-h-12 items-center justify-between hover:text-turf">

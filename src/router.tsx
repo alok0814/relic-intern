@@ -34,6 +34,7 @@ export const router = createBrowserRouter([
         ],
       },
       { path: "/measure", loader: requireOnboarding, Component: MeasurePage },
+      { path: "/lp", lazy: () => import("@/pages/lp") },
       { path: "/welcome", Component: WelcomePage },
       { path: "/login", element: <AuthPage mode="login" /> },
       { path: "/signup", element: <AuthPage mode="signup" /> },
