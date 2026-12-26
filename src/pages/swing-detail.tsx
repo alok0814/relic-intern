@@ -1,8 +1,8 @@
-import { ChevronLeft, GitCompareArrows, Sparkles } from "lucide-react"
+import { AudioWaveform, ChevronLeft, GitCompareArrows, Sparkles } from "lucide-react"
 import { lazy, Suspense, useMemo, useState } from "react"
 import { Link, useParams } from "react-router"
 import { toast } from "sonner"
-import { Loading, LoadError, MetricHelp, MetricValue, PageHeader, Panel, PremiumBadge } from "@/components/common"
+import { Loading, LoadError, MetricHelp, MetricValue, PageHeader, Panel, PlanBadge } from "@/components/common"
 import { PlaybackControls } from "@/components/playback-controls"
 import { EmptyState } from "@/components/swing-arc"
 import { SwingChart } from "@/components/swing-chart"
@@ -101,14 +101,34 @@ export function Component() {
           <div className="mb-3 flex flex-wrap items-center gap-2">
             <h2 id="ai" className="flex items-center gap-2 text-lg">
               <Sparkles className="size-5 text-turf" aria-hidden />
-              フォームのAI診断
+              スイングのAI診断
             </h2>
             <Badge variant="outline" className="border-foreground py-1">サンプル</Badge>
-            <PremiumBadge />
+            <PlanBadge />
           </div>
           <p>振り上げから振り下ろしへの流れがなめらかです。次の練習では、トップで一呼吸おくつもりで振ると、テンポがそろいやすくなります。</p>
           <p className="mt-3 text-sm text-muted-foreground">
             これは表示例の固定文です。このスイングを診断した結果ではありません。
+          </p>
+        </Panel>
+        <Panel aria-labelledby="rhythm" className="lg:col-span-2">
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <h2 id="rhythm" className="flex items-center gap-2 text-lg">
+              <AudioWaveform className="size-5 text-turf" aria-hidden />
+              リズム診断
+            </h2>
+            <Badge variant="outline" className="border-foreground py-1">サンプル</Badge>
+            <PlanBadge plan="pro_plus" />
+          </div>
+          <div className="flex flex-wrap items-end gap-x-8 gap-y-2">
+            <p className="text-3xl font-bold">ゆったり型</p>
+            <p>
+              近さ<span className="num ml-2 text-5xl">82</span> %
+            </p>
+          </div>
+          <p className="mt-3">テンポと回る速さの変化から、「ゆったり型」「キレ型」のどちらのリズムに近いかを見ます。体のフォームは診断しません。</p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            これは将来の機能の表示例です。このスイングを診断した結果ではありません。
           </p>
         </Panel>
       </div>

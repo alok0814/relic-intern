@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { formatMetric, METRICS } from "@/lib/format"
+import { PLAN_LABEL, type PaidPlan } from "@/lib/plans"
 import type { TrendMetric } from "@/lib/stats"
 import { cn } from "@/lib/utils"
 
@@ -16,11 +17,11 @@ export function DemoBadge({ className }: { className?: string }) {
   )
 }
 
-export function PremiumBadge() {
+export function PlanBadge({ plan = "pro" }: { plan?: PaidPlan }) {
   return (
     <Badge className="bg-foreground py-1 text-white">
       <Crown aria-hidden />
-      プレミアム
+      {PLAN_LABEL[plan]}
     </Badge>
   )
 }

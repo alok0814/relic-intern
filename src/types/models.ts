@@ -2,7 +2,7 @@ import type { MotionSample } from "./motion"
 
 /** Supabase のテーブルと1対1で対応する型。ID は UUID、日時は ISO 8601 */
 export type Handedness = "right" | "left"
-export type Plan = "free" | "premium"
+export type Plan = "free" | "pro" | "pro_plus"
 export type ClubType = "driver" | "wood" | "utility" | "iron" | "wedge"
 export type GoalMetric = "tempo_ratio" | "estimated_speed" | "weekly_sessions"
 export type GoalStatus = "active" | "achieved"
